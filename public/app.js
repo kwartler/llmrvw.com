@@ -7,7 +7,7 @@
   "use strict";
 
   const CFG = window.REV_CONFIG;
-  const STATE_KEY = "llmrev_state_v1";
+  const STATE_KEY = "llmrvw_state_v1";
   const SYSTEM_PROMPT =
     "You are a senior data scientist reviewing R code that trains a predictive model for a business team. " +
     "Review it against this checklist: data leakage, train and test split, reproducibility, model type and settings, " +

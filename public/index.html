@@ -4,15 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>llmrev.com: review an AI code review of R machine learning code | A project by Ted Kwartler</title>
+  <title>llmrvw.com: review an AI code review of R machine learning code | A project by Ted Kwartler</title>
   <meta name="description" content="An AI reviews R code for a decision tree or random forest that predicts customer churn. You judge every finding and list what it missed: leakage, test set misuse, weak baselines. Free, in your browser.">
   <meta name="author" content="Ted Kwartler">
-  <link rel="canonical" href="https://llmrev.com/">
+  <link rel="canonical" href="https://llmrvw.com/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="llmrev.com">
-  <meta property="og:title" content="llmrev.com: judge an AI code review">
+  <meta property="og:site_name" content="llmrvw.com">
+  <meta property="og:title" content="llmrvw.com: judge an AI code review">
   <meta property="og:description" content="An AI reviews R machine learning code. You decide which findings are right and what it missed.">
-  <meta property="og:url" content="https://llmrev.com/">
+  <meta property="og:url" content="https://llmrvw.com/">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="dmb-theme.css">
   <link rel="stylesheet" href="app.css">
@@ -22,9 +22,9 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "@id": "https://llmrev.com/#app",
-        "name": "llmrev.com",
-        "url": "https://llmrev.com/",
+        "@id": "https://llmrvw.com/#app",
+        "name": "llmrvw.com",
+        "url": "https://llmrvw.com/",
         "description": "An AI reviews R code for a decision tree or random forest. You judge every finding and list what it missed.",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any (web browser)",
@@ -54,7 +54,7 @@
       <div class="dmb-header-row">
         <div>
           <p class="kicker">AI code review</p>
-          <h1><span class="grad">llmrev.com</span></h1>
+          <h1><span class="grad">llmrvw.com</span></h1>
         </div>
         <button class="dmb-btn dmb-btn-ghost" id="reset" type="button">Clear and start over</button>
       </div>
@@ -124,8 +124,8 @@
 
     <section class="dmb-card dmb-about">
       <p class="kicker">about</p>
-      <h2>About llmrev.com</h2>
-      <p>More and more analytics code is written by AI assistants, and more of it is reviewed by AI too. llmrev.com puts an AI code reviewer to work on R scripts that train a decision tree and a random forest, then asks a person to judge the review: which findings are real, which are false alarms, and which serious problems it never mentioned.</p>
+      <h2>About llmrvw.com</h2>
+      <p>More and more analytics code is written by AI assistants, and more of it is reviewed by AI too. llmrvw.com puts an AI code reviewer to work on R scripts that train a decision tree and a random forest, then asks a person to judge the review: which findings are real, which are false alarms, and which serious problems it never mentioned.</p>
       <p>The problems that matter most in machine learning code rarely cause an error message. A column recorded after the outcome leaks the answer into the model. Tuning on the test set makes the reported accuracy too optimistic. An accuracy figure means little until it is compared with simply predicting the most common class. Catching these takes knowledge of the data and the business, which is why a human still signs off.</p>
       <h2>FAQ</h2>
       <details><summary>What mistakes show up in AI written machine learning code?</summary><p>Common ones are data leakage (a column recorded after the outcome), tuning on the test set, scoring the model on its training data, no random seed, using an ID as a predictor, and reporting accuracy without comparing it to the share of the majority class.</p></details>

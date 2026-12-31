@@ -3,7 +3,7 @@
 
 library(rpart)
 
-customers <- read.csv("https://llmrev.com/data/churn.csv", stringsAsFactors = TRUE)
+customers <- read.csv("https://llmrvw.com/data/churn.csv", stringsAsFactors = TRUE)
 
 # Split into training and test sets
 idx <- sample(1:nrow(customers), size = round(0.7 * nrow(customers)))

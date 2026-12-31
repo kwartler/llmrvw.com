@@ -4,7 +4,7 @@
 library(randomForest)
 set.seed(2027)
 
-customers <- read.csv("https://llmrev.com/data/churn.csv", stringsAsFactors = TRUE)
+customers <- read.csv("https://llmrvw.com/data/churn.csv", stringsAsFactors = TRUE)
 customers$churned <- factor(customers$churned)
 customers$retention_call <- NULL
 

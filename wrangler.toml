@@ -1,13 +1,13 @@
 # AI assisted with Claude
-name = "llmrev"
+name = "llmrvw"
 compatibility_date = "2026-12-01"
 workers_dev = false
 preview_urls = false
 
 # routes must come before [assets], or TOML puts them inside the assets table
 routes = [
-  { pattern = "llmrev.com", custom_domain = true },
-  { pattern = "www.llmrev.com", custom_domain = true }
+  { pattern = "llmrvw.com", custom_domain = true },
+  { pattern = "www.llmrvw.com", custom_domain = true }
 ]
 
 [assets]
