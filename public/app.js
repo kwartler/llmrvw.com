@@ -23,7 +23,7 @@
   let dictText = "";
   const scripts = {}, outputs = {};
 
-  function freshWork() { return { own: "", findings: [], missed: "", reflection: "", raw: "" }; }
+  function freshWork() { return { findings: [], missed: "", reflection: "", raw: "" }; }
   function freshStore() {
     const w = {};
     CFG.scenarios.forEach(s => { w[s.id] = freshWork(); });
@@ -43,20 +43,16 @@
     save();
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
-  function code() { return sc.id === "own" ? app.own : (scripts[sc.id] || ""); }
+  function code() { return scripts[sc.id] || ""; }
   function userMessage() {
-    if (sc.id === "own") return "R code:\n" + code();
     return "Data dictionary:\n" + dictText + "\n\nR script:\n" + code() + "\n\nOutput when run:\n" + (outputs[sc.id] || "");
   }
 
   // ---------- page ----------
   function renderInput() {
-    $("fixedOut").hidden = sc.id === "own";
-    $("ownOut").hidden = sc.id !== "own";
     $("dict").textContent = dictText;
     $("script").textContent = scripts[sc.id] || "";
     $("output").textContent = outputs[sc.id] || "";
-    $("ownText").value = app.own;
     $("modelName").textContent = CFG.modelLabel;
     $("promptPreview").textContent = "SYSTEM PROMPT\n" + SYSTEM_PROMPT + "\n\nUSER MESSAGE\n" + userMessage();
   }
@@ -102,7 +98,6 @@
 
   async function ask() {
     $("askErr").textContent = "";
-    if (code().trim().length < 50) { $("askErr").textContent = "Paste your R code first."; return; }
     if (app.findings.length && !(await DMB.confirmModal("Ask again?", "This replaces the current review and your judgments.", "Ask again"))) return;
     $("ask").disabled = true;
     $("askStatus").textContent = "The model is reading the code...";
@@ -161,7 +156,6 @@
       $("askStatus").textContent = ""; $("askErr").textContent = ""; $("exportErr").textContent = "";
       render();
     });
-    $("ownText").addEventListener("input", () => { app.own = $("ownText").value; save(); $("promptPreview").textContent = "SYSTEM PROMPT\n" + SYSTEM_PROMPT + "\n\nUSER MESSAGE\n" + userMessage(); });
     $("missed").addEventListener("input", () => { app.missed = $("missed").value; save(); });
     $("ask").addEventListener("click", ask);
     $("reflection").addEventListener("input", () => { app.reflection = $("reflection").value; save(); });

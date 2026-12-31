@@ -1,12 +1,13 @@
-loans_model.csv: 290 personal loans from a regional bank, one row per funded loan.
+churn.csv: 300 customers of a meal kit subscription service, one row per customer.
 
-applicant_id         Unique ID assigned when the application is received
-defaulted            1 if the loan defaulted within 12 months of funding, 0 if not (24% defaulted)
-credit_score         Credit score pulled at application (NA if not pulled)
-ever_late            1 if the applicant had any late payment before applying, 0 if never late
-annual_income        Stated annual income in USD at application (NA if blank)
-loan_amount          Amount funded in USD
-age                  Applicant age in years at application (NA if invalid)
-home_ownership       MORTGAGE, OWN or RENT at application
-num_open_accounts    Open credit accounts at application
-collections_contact  1 if the collections team contacted the borrower in the 12 months after funding, 0 if not
+customer_id        Unique ID assigned at sign up
+churned            1 if the customer cancelled within 90 days of the snapshot date, 0 if not (27% churned)
+tenure_months      Months subscribed as of the snapshot date
+plan               Basic, Plus or Premium as of the snapshot date
+monthly_fee        Monthly price in USD for the plan
+logins_last_30     App logins in the 30 days before the snapshot date
+support_tickets    Support tickets opened in the 90 days before the snapshot date
+autopay            1 if the customer pays by autopay, 0 if not
+age                Customer age in years
+region             Northeast, South, Midwest or West
+retention_call     1 if the retention team called the customer after they asked to cancel, 0 if not

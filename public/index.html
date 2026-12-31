@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>llmrev.com: review an AI code review of R machine learning code | A project by Ted Kwartler</title>
-  <meta name="description" content="An AI reviews R code for a decision tree or random forest. You judge every finding and list what it missed: leakage, test set misuse, weak baselines. Free, in your browser.">
+  <meta name="description" content="An AI reviews R code for a decision tree or random forest that predicts customer churn. You judge every finding and list what it missed: leakage, test set misuse, weak baselines. Free, in your browser.">
   <meta name="author" content="Ted Kwartler">
   <link rel="canonical" href="https://llmrev.com/">
   <meta property="og:type" content="website">
@@ -72,21 +72,17 @@
     <section class="dmb-card">
       <p class="kicker">02 the code</p>
       <div class="dmb-field">
-        <label for="scenario">Scenario (submit one file for each graded scenario)</label>
+        <label for="scenario">Scenario (submit one file for each)</label>
         <select id="scenario"></select>
       </div>
       <div id="fixedOut">
-        <p class="lead">An AI assistant wrote this script for the bank's credit risk team. <a href="data/loans_model.csv" download="loans_model.csv">Download the data</a> to run it yourself.</p>
+        <p class="lead">An AI assistant wrote this script for a meal kit company's customer retention team. <a href="data/churn.csv" download="churn.csv">Download the data</a> to run it yourself.</p>
         <h3 class="blockhead">Data dictionary</h3>
         <pre id="dict" class="pre"></pre>
         <h3 class="blockhead">R script</h3>
         <pre id="script" class="pre"></pre>
         <h3 class="blockhead">Output when run</h3>
         <pre id="output" class="pre"></pre>
-      </div>
-      <div id="ownOut" hidden>
-        <label for="ownText">Paste R code that builds a model (yours or AI written)</label>
-        <textarea id="ownText" class="rout" rows="16"></textarea>
       </div>
     </section>
 
@@ -117,7 +113,7 @@
 
     <section class="dmb-card" id="submitCard" hidden>
       <p class="kicker">06 submit</p>
-      <label for="reflection">Reflection: which problem would have done the most damage if this model went into loan approvals, and why? (at least three sentences)</label>
+      <label for="reflection">Reflection: which problem would do the most damage if the retention team used this model to decide who gets a discount offer, and why? (at least three sentences)</label>
       <textarea id="reflection" rows="4"></textarea>
       <div class="dmb-access-row" style="margin-top:14px">
         <button class="dmb-btn" id="export" type="button">Download my submission</button>

@@ -1,32 +1,32 @@
-# Predict loan default with a random forest
-# Written by an AI assistant for the credit risk team
+# Predict customer churn with a random forest
+# Written by an AI assistant for the customer retention team
 
 library(randomForest)
 set.seed(2027)
 
-loans <- read.csv("https://llmrev.com/data/loans_model.csv", stringsAsFactors = TRUE)
-loans$defaulted <- factor(loans$defaulted)
-loans$collections_contact <- NULL
+customers <- read.csv("https://llmrev.com/data/churn.csv", stringsAsFactors = TRUE)
+customers$churned <- factor(customers$churned)
+customers$retention_call <- NULL
 
-# Fill missing values with the column median or most common level
-loans <- na.roughfix(loans)
+# Fill any missing values with the column median or most common level
+customers <- na.roughfix(customers)
 
 # Split into training and test sets
-idx <- sample(1:nrow(loans), size = round(0.7 * nrow(loans)))
-train <- loans[idx, ]
-test <- loans[-idx, ]
+idx <- sample(1:nrow(customers), size = round(0.7 * nrow(customers)))
+train <- customers[idx, ]
+test <- customers[-idx, ]
 
 # Try several values of mtry and keep the one with the best test accuracy
 mtryValues <- c(1, 2, 3, 4, 5, 6)
 testAcc <- rep(NA, length(mtryValues))
 for (i in 1:length(mtryValues)) {
-  rf <- randomForest(defaulted ~ ., data = train, mtry = mtryValues[i], ntree = 500)
-  testAcc[i] <- mean(predict(rf, newdata = test) == test$defaulted)
+  rf <- randomForest(churned ~ ., data = train, mtry = mtryValues[i], ntree = 500)
+  testAcc[i] <- mean(predict(rf, newdata = test) == test$churned)
 }
 best <- mtryValues[which.max(testAcc)]
-final <- randomForest(defaulted ~ ., data = train, mtry = best, ntree = 500, importance = TRUE)
+final <- randomForest(churned ~ ., data = train, mtry = best, ntree = 500, importance = TRUE)
 
-finalAcc <- mean(predict(final, newdata = test) == test$defaulted)
+finalAcc <- mean(predict(final, newdata = test) == test$churned)
 print(paste("Best mtry:", best, " Test accuracy:", round(finalAcc, 3)))
 print(importance(final))
-# Credit score is the most important variable, so low credit scores cause default.
+# Logins are the most important variable, so getting customers to log in more will stop them from churning.

@@ -8,10 +8,9 @@ window.REV_CONFIG = {
   model: "openai/gpt-6-luna",          // the one model every student uses
   modelLabel: "OpenAI GPT-6 Luna",    // shown on the page
   dictionary: "data/dictionary.txt",
-  // Graded scenarios use fixed AI-written scripts (one JSON each). "own" lets students paste their own (optional).
+  // Fixed AI-written scripts, one JSON submission each.
   scenarios: [
     { id: "tree", label: "Decision tree (rpart)", script: "data/tree_script.R", output: "data/tree_output.txt" },
-    { id: "forest", label: "Random forest (randomForest)", script: "data/forest_script.R", output: "data/forest_output.txt" },
-    { id: "own", label: "My own R code (optional)", script: "", output: "" }
+    { id: "forest", label: "Random forest (randomForest)", script: "data/forest_script.R", output: "data/forest_output.txt" }
   ]
 };
