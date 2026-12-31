@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>llmrvw.com: review an AI code review of R machine learning code | A project by Ted Kwartler</title>
-  <meta name="description" content="An AI reviews R code for a decision tree or random forest that predicts customer churn. You judge every finding and list what it missed: leakage, test set misuse, weak baselines. Free, in your browser.">
+  <meta name="description" content="An AI reviews R code for a decision tree or random forest that predicts customer churn. You judge every finding and list what it missed. Free, in your browser.">
   <meta name="author" content="Ted Kwartler">
   <link rel="canonical" href="https://llmrvw.com/">
   <meta property="og:type" content="website">
@@ -30,16 +30,16 @@
         "operatingSystem": "Any (web browser)",
         "isAccessibleForFree": true,
         "dateModified": "2026-12-31",
-        "teaches": ["Decision trees", "Random forests", "Data leakage", "Model evaluation", "Reviewing AI written code"],
+        "teaches": ["Decision trees", "Random forests", "Model evaluation", "Reviewing AI written code"],
         "author": { "@id": "https://tedkwartler.com/#ted" },
         "creator": { "@id": "https://tedkwartler.com/#ted" }
       },
-      { "@type": "Person", "@id": "https://tedkwartler.com/#ted", "name": "Ted Kwartler", "url": "https://tedkwartler.com/" },
+      { "@type": "Person", "@id": "https://tedkwartler.com/#ted", "name": "Ted Kwartler", "url": "https://tedkwartler.com/", "jobTitle": "Data scientist and executive", "knowsAbout": ["Data science", "Machine learning", "Generative AI", "Text mining", "R programming", "Analytics leadership"] },
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "What mistakes show up in AI written machine learning code?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Common ones are data leakage (a column recorded after the outcome), tuning on the test set, scoring the model on its training data, no random seed, using an ID as a predictor, and reporting accuracy without comparing it to the share of the majority class." } },
+          { "@type": "Question", "name": "Why review an AI code review?",
+            "acceptedAnswer": { "@type": "Answer", "text": "AI reviewers are fast and often useful, but they judge code without knowing how the data was collected or how the model will be used. Judging each finding, and looking for what was missed, keeps a person accountable for code that informs business decisions." } },
           { "@type": "Question", "name": "Can an AI code reviewer be trusted?",
             "acceptedAnswer": { "@type": "Answer", "text": "It helps, but it raises false alarms and misses real problems, especially ones that need knowledge of how the data was collected. Each finding needs a human decision, and someone still has to look for what it missed." } }
         ]
@@ -126,9 +126,10 @@
       <p class="kicker">about</p>
       <h2>About llmrvw.com</h2>
       <p>More and more analytics code is written by AI assistants, and more of it is reviewed by AI too. llmrvw.com puts an AI code reviewer to work on R scripts that train a decision tree and a random forest, then asks a person to judge the review: which findings are real, which are false alarms, and which serious problems it never mentioned.</p>
-      <p>The problems that matter most in machine learning code rarely cause an error message. A column recorded after the outcome leaks the answer into the model. Tuning on the test set makes the reported accuracy too optimistic. An accuracy figure means little until it is compared with simply predicting the most common class. Catching these takes knowledge of the data and the business, which is why a human still signs off.</p>
+      <p>An AI reviewer is quick and often useful, but it judges code without knowing how the data was collected or how the model will be used. The most costly problems in machine learning code rarely cause an error message, so a person who knows the data and the business still has to sign off.</p>
+      <p>llmrvw.com is built by <a href="https://tedkwartler.com/" target="_blank" rel="noopener">Ted Kwartler</a>, a data scientist and executive who has spent more than fifteen years applying R, text mining and machine learning to business problems, and who teaches data mining and generative AI to graduate students and executives.</p>
       <h2>FAQ</h2>
-      <details><summary>What mistakes show up in AI written machine learning code?</summary><p>Common ones are data leakage (a column recorded after the outcome), tuning on the test set, scoring the model on its training data, no random seed, using an ID as a predictor, and reporting accuracy without comparing it to the share of the majority class.</p></details>
+      <details><summary>Why review an AI code review?</summary><p>AI reviewers are fast and often useful, but they judge code without knowing how the data was collected or how the model will be used. Judging each finding, and looking for what was missed, keeps a person accountable for code that informs business decisions.</p></details>
       <details><summary>Can an AI code reviewer be trusted?</summary><p>It helps, but it raises false alarms and misses real problems, especially ones that need knowledge of how the data was collected. Each finding needs a human decision, and someone still has to look for what it missed.</p></details>
     </section>
   </main>
