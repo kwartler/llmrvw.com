@@ -15,19 +15,9 @@ fit <- rpart(churned ~ . - customer_id, data = train)
 print(fit)
 
 # Turn predictions into classes
-toClass <- function(p) {
-  if (p >= 0.5) {
-    return(1)
-  } else {
-    return(0)
-  }
-}
-
+cutoff <- 0.5
 pred <- predict(fit, newdata = train)
-predClass <- rep(NA, length(pred))
-for (i in 1:length(pred)) {
-  predClass[i] <- toClass(pred[i])
-}
+predClass <- ifelse(pred >= cutoff, 1, 0)
 
 accuracy <- mean(predClass == train$churned)
 print(paste("Model accuracy:", round(accuracy, 3)))
