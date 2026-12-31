@@ -1,0 +1,33 @@
+/* AI assisted with Claude
+   Insight Fact Check layout on top of dmb-theme.css (tedkwartler.com look) */
+.lead { color: var(--muted); margin: 0 0 14px; }
+.dmb-field { margin-bottom: 14px; max-width: 460px; }
+.pre { white-space: pre; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 10px 0; max-height: 520px; overflow-y: auto; }
+textarea.rout { font-family: var(--font-mono); font-size: 13px; white-space: pre; }
+.ask { color: var(--lime); margin: 0 0 10px; }
+details.peek { margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--bg-2); }
+details.peek summary { cursor: pointer; color: var(--lime); font-size: 14px; }
+details.peek .pre { white-space: pre-wrap; }
+.claim { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; background: var(--bg-2); }
+.claim.supported { border-color: rgba(186,218,85,.55); }
+.claim.wrong { border-color: rgba(255,107,107,.55); }
+.claim.unsupported { border-color: rgba(255,184,77,.55); }
+.claim p { margin: 0 0 10px; }
+.choice { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.choice button { font: inherit; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); cursor: pointer; }
+.choice button.on.v-supported { background: var(--lime); color: #0a0c08; border-color: var(--lime); }
+.choice button.on.v-wrong { background: var(--danger); color: #160606; border-color: var(--danger); }
+.choice button.on.v-unsupported { background: var(--amber); color: #160e02; border-color: var(--amber); }
+.claim input { width: 100%; margin-top: 8px; font-size: 14px; }
+.blockhead { font-size: 14px; color: var(--muted); margin: 16px 0 0; font-weight: 600; }
+.pre.wrap { white-space: pre-wrap; }
+.summary { white-space: pre-wrap; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+#question { width: 100%; }
+
+.precise { color: var(--lime); font-weight: 600; border-left: 3px solid var(--lime); padding: 4px 0 4px 10px; margin: 8px 0 14px; }
+.finding .sev { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; margin-left: 6px; }
+.finding .fix { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.claim.agree { border-color: rgba(186,218,85,.55); }
+.claim.disagree { border-color: rgba(255,107,107,.55); }
+.choice button.on.v-agree { background: var(--lime); color: #0a0c08; border-color: var(--lime); }
+.choice button.on.v-disagree { background: var(--danger); color: #160606; border-color: var(--danger); }

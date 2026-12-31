@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- AI assisted with Claude -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>llmrev.com: review an AI code review of R machine learning code | A project by Ted Kwartler</title>
+  <meta name="description" content="An AI reviews R code for a decision tree or random forest. You judge every finding and list what it missed: leakage, test set misuse, weak baselines. Free, in your browser.">
+  <meta name="author" content="Ted Kwartler">
+  <link rel="canonical" href="https://llmrev.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="llmrev.com">
+  <meta property="og:title" content="llmrev.com: judge an AI code review">
+  <meta property="og:description" content="An AI reviews R machine learning code. You decide which findings are right and what it missed.">
+  <meta property="og:url" content="https://llmrev.com/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="dmb-theme.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://llmrev.com/#app",
+        "name": "llmrev.com",
+        "url": "https://llmrev.com/",
+        "description": "An AI reviews R code for a decision tree or random forest. You judge every finding and list what it missed.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-31",
+        "teaches": ["Decision trees", "Random forests", "Data leakage", "Model evaluation", "Reviewing AI written code"],
+        "author": { "@id": "https://tedkwartler.com/#ted" },
+        "creator": { "@id": "https://tedkwartler.com/#ted" }
+      },
+      { "@type": "Person", "@id": "https://tedkwartler.com/#ted", "name": "Ted Kwartler", "url": "https://tedkwartler.com/" },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What mistakes show up in AI written machine learning code?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Common ones are data leakage (a column recorded after the outcome), tuning on the test set, scoring the model on its training data, no random seed, using an ID as a predictor, and reporting accuracy without comparing it to the share of the majority class." } },
+          { "@type": "Question", "name": "Can an AI code reviewer be trusted?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It helps, but it raises false alarms and misses real problems, especially ones that need knowledge of how the data was collected. Each finding needs a human decision, and someone still has to look for what it missed." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="dmb-header">
+    <div class="dmb-header-inner">
+      <div class="dmb-header-row">
+        <div>
+          <p class="kicker">AI code review</p>
+          <h1><span class="grad">llmrev.com</span></h1>
+        </div>
+        <button class="dmb-btn dmb-btn-ghost" id="reset" type="button">Clear and start over</button>
+      </div>
+      <p class="dmb-tagline">The AI reviews the code. You decide which findings are right, and what it missed.</p>
+      <p class="dmb-byline">A project by <a href="https://tedkwartler.com/" target="_blank" rel="noopener">Ted Kwartler</a></p>
+    </div>
+  </header>
+
+  <main class="dmb-main">
+    <section class="dmb-card">
+      <p class="kicker">01 connect</p>
+      <div id="dmb-access"></div>
+    </section>
+
+    <section class="dmb-card">
+      <p class="kicker">02 the code</p>
+      <div class="dmb-field">
+        <label for="scenario">Scenario (submit one file for each graded scenario)</label>
+        <select id="scenario"></select>
+      </div>
+      <div id="fixedOut">
+        <p class="lead">An AI assistant wrote this script for the bank's credit risk team. <a href="data/loans_model.csv" download="loans_model.csv">Download the data</a> to run it yourself.</p>
+        <h3 class="blockhead">Data dictionary</h3>
+        <pre id="dict" class="pre"></pre>
+        <h3 class="blockhead">R script</h3>
+        <pre id="script" class="pre"></pre>
+        <h3 class="blockhead">Output when run</h3>
+        <pre id="output" class="pre"></pre>
+      </div>
+      <div id="ownOut" hidden>
+        <label for="ownText">Paste R code that builds a model (yours or AI written)</label>
+        <textarea id="ownText" class="rout" rows="16"></textarea>
+      </div>
+    </section>
+
+    <section class="dmb-card">
+      <p class="kicker">03 ask for a code review</p>
+      <p class="lead">Model: <strong id="modelName">OpenAI GPT-6 Luna</strong>. It sees everything in section 02 and a review checklist.</p>
+      <details class="peek">
+        <summary>See exactly what the model receives</summary>
+        <pre id="promptPreview" class="pre wrap"></pre>
+      </details>
+      <button class="dmb-btn dmb-btn-wide" id="ask" type="button">Review the code</button>
+      <p id="askStatus" class="dmb-status"></p>
+      <p id="askErr" class="dmb-error" role="alert"></p>
+    </section>
+
+    <section class="dmb-card" id="reviewCard" hidden>
+      <p class="kicker">04 judge every finding</p>
+      <p class="lead">Agree: it is a real problem. Disagree: it is a false alarm or wrong. Give a reason for each.</p>
+      <p class="precise">Be precise: name the line of code and the column or number involved.</p>
+      <div id="findings"></div>
+    </section>
+
+    <section class="dmb-card" id="missedCard" hidden>
+      <p class="kicker">05 what did the reviewer miss?</p>
+      <label for="missed">Real problems in the code that the reviewer did not raise, one per line. Write "None" if you found none.</label>
+      <textarea id="missed" rows="5"></textarea>
+    </section>
+
+    <section class="dmb-card" id="submitCard" hidden>
+      <p class="kicker">06 submit</p>
+      <label for="reflection">Reflection: which problem would have done the most damage if this model went into loan approvals, and why? (at least three sentences)</label>
+      <textarea id="reflection" rows="4"></textarea>
+      <div class="dmb-access-row" style="margin-top:14px">
+        <button class="dmb-btn" id="export" type="button">Download my submission</button>
+      </div>
+      <p id="exportErr" class="dmb-error" role="alert"></p>
+      <p class="dmb-status">Upload the file to Canvas exactly as downloaded. Editing it is an academic integrity violation.</p>
+    </section>
+
+    <section class="dmb-card dmb-about">
+      <p class="kicker">about</p>
+      <h2>About llmrev.com</h2>
+      <p>More and more analytics code is written by AI assistants, and more of it is reviewed by AI too. llmrev.com puts an AI code reviewer to work on R scripts that train a decision tree and a random forest, then asks a person to judge the review: which findings are real, which are false alarms, and which serious problems it never mentioned.</p>
+      <p>The problems that matter most in machine learning code rarely cause an error message. A column recorded after the outcome leaks the answer into the model. Tuning on the test set makes the reported accuracy too optimistic. An accuracy figure means little until it is compared with simply predicting the most common class. Catching these takes knowledge of the data and the business, which is why a human still signs off.</p>
+      <h2>FAQ</h2>
+      <details><summary>What mistakes show up in AI written machine learning code?</summary><p>Common ones are data leakage (a column recorded after the outcome), tuning on the test set, scoring the model on its training data, no random seed, using an ID as a predictor, and reporting accuracy without comparing it to the share of the majority class.</p></details>
+      <details><summary>Can an AI code reviewer be trusted?</summary><p>It helps, but it raises false alarms and misses real problems, especially ones that need knowledge of how the data was collected. Each finding needs a human decision, and someone still has to look for what it missed.</p></details>
+    </section>
+  </main>
+
+  <footer class="dmb-footer">
+    <span>This project is created by <a href="https://tedkwartler.com/" target="_blank" rel="noopener">Tedkwartler.com</a></span>
+    <span>&copy; <span id="dmb-year">2027</span> Ted Kwartler</span>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="dmb-kit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

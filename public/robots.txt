@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://llmrev.com/sitemap.xml
