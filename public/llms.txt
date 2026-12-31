@@ -1,0 +1,18 @@
+# llmrvw.com
+
+> An AI reviews R code that trains a decision tree or random forest. You judge each finding and note what the review missed.
+
+Built by [Ted Kwartler](https://tedkwartler.com/), a data scientist, executive and Harvard Extension School instructor. Free to use in a web browser.
+
+## How it works
+- Read an AI written R script for a customer churn model, with its data dictionary and output.
+- An AI reviewer checks the code against a checklist and lists findings.
+- Agree or disagree with each finding, with a reason, and list anything the reviewer missed.
+
+## FAQ
+- Why review an AI code review? AI reviewers judge code without knowing how the data was collected or how the model will be used.
+- Can an AI code reviewer be trusted? It helps, but each finding needs a human decision.
+
+## Links
+- [App](https://llmrvw.com/): the tool, with an About section and FAQ
+- [Ted Kwartler](https://tedkwartler.com/): author, data scientist and executive
